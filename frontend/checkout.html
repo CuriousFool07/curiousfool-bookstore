@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout – CuriousFool BookStore</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Razorpay Checkout Script (must be loaded from Razorpay CDN) -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="page-header">
+    <h1>Checkout</h1>
+    <p>One step away from your books</p>
+  </div>
+
+  <div style="max-width:560px;margin:2rem auto;padding:0 1rem">
+
+    <!-- Customer Info -->
+    <div class="checkout-summary" style="margin-bottom:1.25rem">
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:1rem">Customer Details</h3>
+      <div id="checkoutUserInfo">Loading...</div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="checkout-summary">
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:1rem">Order Summary</h3>
+      <div id="checkoutSummary">Loading...</div>
+    </div>
+
+    <!-- Payment -->
+    <div class="payment-section" style="margin-top:1.25rem">
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.75rem">Payment</h3>
+      <p style="font-size:0.88rem;color:var(--sage);margin-bottom:1.25rem">
+        Secure payment powered by Razorpay. Supports UPI, cards, net banking and more.
+      </p>
+      <button class="btn btn-primary" id="payBtn" onclick="initiatePayment()" style="width:100%;justify-content:center;padding:0.9rem">
+        Pay with Razorpay
+      </button>
+      <p class="razorpay-note">
+        🔒 Your payment is 100% secure &nbsp;|&nbsp; Test mode: use card 4111 1111 1111 1111
+      </p>
+    </div>
+
+    <div style="margin-top:1rem;text-align:center">
+      <a href="cart.html" style="color:var(--sage);font-size:0.85rem">&larr; Back to Cart</a>
+    </div>
+  </div>
+
+  <footer><p>&copy; 2024 <span>CuriousFool BookStore</span></p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/checkout.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', initCheckoutPage);</script>
+</body>
+</html>

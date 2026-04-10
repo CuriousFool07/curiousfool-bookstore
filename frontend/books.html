@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Books – CuriousFool BookStore</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="page-header">
+    <h1>Our Book Collection</h1>
+    <p>Browse, search, and discover your next great read</p>
+  </div>
+
+  <div class="section">
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search by title or author..." 
+             onkeydown="if(event.key==='Enter') handleSearch()" />
+      <button class="btn btn-primary" onclick="handleSearch()">Search</button>
+      <button class="btn btn-outline-dark" onclick="document.getElementById('searchInput').value='';initBooksPage()">Clear</button>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="categories-row" id="categoryPills"></div>
+
+    <!-- Books Grid -->
+    <div class="books-grid" id="booksGrid">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <footer><p>&copy; 2024 <span>CuriousFool BookStore</span></p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/books.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      initBooksPage().then(function() {
+        // Apply category filter from URL query param if present
+        const params = new URLSearchParams(window.location.search);
+        const cat = params.get('category');
+        if (cat) filterCategory(cat);
+      });
+    });
+  </script>
+</body>
+</html>

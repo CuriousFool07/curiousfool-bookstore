@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Details – CuriousFool BookStore</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div id="bookDetailContainer">
+    <div class="spinner" style="padding:5rem"></div>
+  </div>
+
+  <footer><p>&copy; 2024 <span>CuriousFool BookStore</span></p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/books.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async function() {
+      const params = new URLSearchParams(window.location.search);
+      const bookId = params.get('id');
+      const container = document.getElementById('bookDetailContainer');
+
+      if (!bookId) {
+        container.innerHTML = '<div class="empty-state"><div class="icon">📖</div><h3>Book Not Found</h3><a href="books.html"><button class="btn btn-primary">Browse Books</button></a></div>';
+        return;
+      }
+
+      try {
+        const book = await BooksAPI.getById(bookId);
+        document.title = book.title + ' – CuriousFool BookStore';
+
+        container.innerHTML = `
+          <div style="max-width:1100px;margin:0 auto;padding:1rem 2rem 0.5rem">
+            <a href="books.html" style="color:var(--copper);font-size:0.88rem;font-weight:500">&larr; Back to Books</a>
+          </div>
+          <div class="book-detail">
+            <div>
+              ${book.imageUrl
+                ? `<img src="${book.imageUrl}" alt="${book.title}" class="book-detail-cover" onerror="this.outerHTML='<div style=\\'width:100%;aspect-ratio:2/3;background:var(--cream-dark);display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:4rem\\'>📖</div>'">`
+                : `<div style="width:100%;aspect-ratio:2/3;background:var(--cream-dark);display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:4rem">📖</div>`
+              }
+            </div>
+            <div>
+              <span class="book-detail-category">${book.category}</span>
+              <h1 class="book-detail-title">${book.title}</h1>
+              <div class="book-detail-author">by ${book.author}</div>
+              <div class="book-detail-price">${book.price.toFixed(2)}</div>
+              <p class="book-detail-desc">${book.description || 'No description available.'}</p>
+              <div style="display:flex;gap:1rem;flex-wrap:wrap">
+                <button class="btn btn-primary" id="addToCartBtn" onclick="handleAddToCartDetail(${book.id}, '${book.title.replace(/'/g, "\\'")}')">
+                  🛒 Add to Cart
+                </button>
+                <a href="cart.html"><button class="btn btn-outline-dark">View Cart</button></a>
+              </div>
+            </div>
+          </div>`;
+      } catch (err) {
+        container.innerHTML = `<div class="empty-state"><div class="icon">😕</div><h3>Book Not Found</h3><p>${err.message}</p><a href="books.html"><button class="btn btn-primary">Browse Books</button></a></div>`;
+      }
+    });
+
+    async function handleAddToCartDetail(bookId, title) {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast('Please login to add items to cart', 'error');
+        setTimeout(() => window.location.href = 'login.html', 1200);
+        return;
+      }
+      const btn = document.getElementById('addToCartBtn');
+      btn.disabled = true;
+      btn.textContent = 'Adding...';
+      try {
+        await CartAPI.add(bookId, 1);
+        showToast('"' + title + '" added to cart!', 'success');
+        updateCartBadge();
+        btn.textContent = '✓ Added to Cart';
+        setTimeout(() => { btn.disabled = false; btn.innerHTML = '🛒 Add to Cart'; }, 2000);
+      } catch (err) {
+        showToast(err.message || 'Failed to add to cart', 'error');
+        btn.disabled = false;
+        btn.innerHTML = '🛒 Add to Cart';
+      }
+    }
+  </script>
+</body>
+</html>

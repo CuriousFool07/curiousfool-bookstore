@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – CuriousFool BookStore</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="auth-container">
+    <div class="auth-header">
+      <h1>Create Account</h1>
+      <p>Join thousands of curious readers</p>
+    </div>
+    <div class="auth-body">
+      <div id="errorMsg" style="display:none;background:#fde8e8;color:var(--red);padding:0.75rem 1rem;border-radius:4px;margin-bottom:1rem;font-size:0.88rem"></div>
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Your full name" />
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Minimum 6 characters" />
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Repeat your password" onkeydown="if(event.key==='Enter') handleRegister()" />
+      </div>
+
+      <button class="btn btn-primary" id="registerBtn" onclick="handleRegister()" style="width:100%;justify-content:center;padding:0.8rem;margin-top:0.5rem">
+        Create Account
+      </button>
+
+      <div class="form-footer">
+        Already have an account? <a href="login.html">Sign in</a>
+      </div>
+    </div>
+  </div>
+
+  <footer><p>&copy; 2024 <span>CuriousFool BookStore</span></p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (getCurrentUser()) window.location.href = 'index.html';
+    });
+
+    async function handleRegister() {
+      const name            = document.getElementById('name').value.trim();
+      const email           = document.getElementById('email').value.trim();
+      const password        = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const errorDiv        = document.getElementById('errorMsg');
+      const registerBtn     = document.getElementById('registerBtn');
+
+      errorDiv.style.display = 'none';
+
+      if (!name || !email || !password) {
+        errorDiv.textContent = 'All fields are required.';
+        errorDiv.style.display = 'block'; return;
+      }
+      if (password.length < 6) {
+        errorDiv.textContent = 'Password must be at least 6 characters.';
+        errorDiv.style.display = 'block'; return;
+      }
+      if (password !== confirmPassword) {
+        errorDiv.textContent = 'Passwords do not match.';
+        errorDiv.style.display = 'block'; return;
+      }
+
+      registerBtn.disabled = true;
+      registerBtn.textContent = 'Creating Account...';
+
+      try {
+        const data = await AuthAPI.register({ name, email, password });
+        saveSession(data);
+        showToast('Welcome to CuriousFool, ' + data.name + '!', 'success');
+        setTimeout(() => window.location.href = 'index.html', 800);
+      } catch (err) {
+        errorDiv.textContent = err.message || 'Registration failed. Please try again.';
+        errorDiv.style.display = 'block';
+        registerBtn.disabled = false;
+        registerBtn.textContent = 'Create Account';
+      }
+    }
+  </script>
+</body>
+</html>

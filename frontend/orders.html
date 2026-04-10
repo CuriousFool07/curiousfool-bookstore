@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders – CuriousFool BookStore</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="page-header">
+    <h1>My Orders</h1>
+    <p>Track your purchase history</p>
+  </div>
+
+  <!-- Payment success banner (shown after redirect from checkout) -->
+  <div id="successBanner" style="display:none;background:#d4edda;color:#155724;padding:1rem 2rem;text-align:center;font-weight:500;border-bottom:1px solid #c3e6cb;font-size:0.92rem">
+  </div>
+
+  <div id="ordersContainer"><div class="spinner" style="padding:4rem"></div></div>
+
+  <footer><p>&copy; 2024 <span>CuriousFool BookStore</span></p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/orders.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', initOrdersPage);</script>
+</body>
+</html>

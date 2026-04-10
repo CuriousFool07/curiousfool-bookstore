@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuriousFool BookStore</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Discover Your Next <em>Great Read</em></h1>
+      <p>Curated books for curious minds. Simple. Elegant. Powerful.</p>
+
+      <div class="hero-actions">
+        <a href="books.html">
+          <button class="btn btn-primary">Browse Books</button>
+        </a>
+        <a href="cart.html">
+          <button class="btn btn-outline">View Cart</button>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div style="background:var(--cream-dark);padding:1.25rem 2rem;">
+    <div style="max-width:1200px;margin:0 auto;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center">
+      <span style="font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--sage);margin-right:0.5rem">Browse by:</span>
+      <a href="books.html?category=Fiction"><button class="category-pill">Fiction</button></a>
+      <a href="books.html?category=Science"><button class="category-pill">Science</button></a>
+      <a href="books.html?category=Self-Help"><button class="category-pill">Self-Help</button></a>
+      <a href="books.html?category=Philosophy"><button class="category-pill">Philosophy</button></a>
+      <a href="books.html?category=Biography"><button class="category-pill">Biography</button></a>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Featured <span>Books</span></h2>
+    <p class="section-subtitle">A curated selection of our most-loved titles</p>
+    <div class="divider"></div>
+    <div class="books-grid" id="featuredBooks"><div class="spinner"></div></div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="books.html"><button class="btn btn-outline-dark">View All Books &rarr;</button></a>
+    </div>
+  </div>
+
+  <div style="background:var(--ink);color:var(--cream);padding:4rem 2rem;">
+    <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;text-align:center">
+      <div>
+        <div style="font-size:2rem;margin-bottom:0.75rem">📚</div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.4rem">20+ Titles</h3>
+        <p style="font-size:0.88rem;color:rgba(248,244,236,0.6)">Across 5 curated categories</p>
+      </div>
+      <div>
+        <div style="font-size:2rem;margin-bottom:0.75rem">🔒</div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.4rem">Secure Payments</h3>
+        <p style="font-size:0.88rem;color:rgba(248,244,236,0.6)">Powered by Razorpay</p>
+      </div>
+      <div>
+        <div style="font-size:2rem;margin-bottom:0.75rem">🚀</div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.4rem">Instant Orders</h3>
+        <p style="font-size:0.88rem;color:rgba(248,244,236,0.6)">Checkout in seconds</p>
+      </div>
+      <div>
+        <div style="font-size:2rem;margin-bottom:0.75rem">🎯</div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.4rem">Curated Selection</h3>
+        <p style="font-size:0.88rem;color:rgba(248,244,236,0.6)">No fluff, no filler</p>
+      </div>
+    </div>
+  </div>
+
+  <footer><p>&copy; 2024 <span>CuriousFool BookStore</span> &middot; Books for Curious Minds</p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/books.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', initHomeFeatured);</script>
+</body>
+</html>
